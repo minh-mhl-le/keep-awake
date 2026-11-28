@@ -2,6 +2,8 @@
 
 Keep your Mac awake from the menu bar, including when you close the lid.
 
+![Keep Awake menu with both sleep-prevention switches on](docs/images/keep-awake-controls.png)
+
 Keep Awake is a small macOS app with two independent switches:
 
 - **Keep Awake** runs `caffeinate -disu` while the switch is on. It keeps the display awake and prevents idle sleep. Turning it off or quitting the app ends the session.
@@ -22,6 +24,8 @@ zsh scripts/install-app.sh
 ```
 
 Enter your Mac password when prompted. The installer builds and ad-hoc signs the app locally, installs it in `/Applications`, installs the helper, and opens the app. Look for the cup in the menu bar. There is no Dock icon. To open it again later, launch **Keep Awake** from Applications.
+
+![Filled cup icon in the menu bar when sleep prevention is active](docs/images/menu-bar-icon.png)
 
 The installer uses the existing sleep setting. If you already disabled sleep in Terminal, the lid switch will show as on. The app and helper were installed on the author's Mac running macOS 27, and the underlying sleep controls were tested. Reboot persistence has not yet been tested.
 
