@@ -35,6 +35,19 @@ fi
 if [[ -e "$APP" || -L "$APP" ]]; then
   [[ -d "$APP" && ! -L "$APP" && $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Contents/Info.plist" 2>/dev/null) == 'com.minh.keepawake' ]] || { print -u2 "Another app exists at $APP."; exit 1; }
 fi
+APP_PROCESS='^/Applications/Keep Awake\.app/Contents/MacOS/KeepAwake([[:space:]].*)?$'
+running=(${(f)"$(/usr/bin/pgrep -f "$APP_PROCESS" || true)"})
+if (( ${#running} )); then
+  /bin/kill -TERM $running 2>/dev/null || true
+  for attempt in {1..50}; do
+    /usr/bin/pgrep -f "$APP_PROCESS" >/dev/null || break
+    sleep 0.1
+  done
+  if /usr/bin/pgrep -f "$APP_PROCESS" >/dev/null; then
+    print -u2 'Keep Awake is still running. Quit it and retry installation.'
+    exit 1
+  fi
+fi
 
 TEMP_DIR=$(mktemp -d /private/tmp/keepawake-install.XXXXXXXX)
 APP_TEMP=$(mktemp -d "$HELPER_DIR/.keepawake-install.XXXXXXXX")
