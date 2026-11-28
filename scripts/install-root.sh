@@ -12,20 +12,20 @@ APP='/Applications/Keep Awake.app'
 if [[ ! -e "$HELPER_DIR" && ! -L "$HELPER_DIR" ]]; then
   /usr/bin/install -d -o root -g wheel -m 755 "$HELPER_DIR"
 fi
-for path in /Library "$HELPER_DIR" /Library/LaunchDaemons; do
-  [[ -d "$path" && ! -L "$path" && $(stat -f '%u' "$path") == 0 ]] || { print -u2 "Unsafe directory: $path"; exit 1; }
-  mode=$(stat -f '%Lp' "$path")
-  (( (8#$mode & 8#22) == 0 )) || { print -u2 "Directory is writable by other users: $path"; exit 1; }
+for target_path in /Library "$HELPER_DIR" /Library/LaunchDaemons; do
+  [[ -d "$target_path" && ! -L "$target_path" && $(/usr/bin/stat -f '%u' "$target_path") == 0 ]] || { print -u2 "Unsafe directory: $target_path"; exit 1; }
+  mode=$(/usr/bin/stat -f '%Lp' "$target_path")
+  (( (8#$mode & 8#22) == 0 )) || { print -u2 "Directory is writable by other users: $target_path"; exit 1; }
 done
 if { [[ -e "$PLIST" ]] && [[ ! -e "$HELPER" ]]; } || { [[ ! -e "$PLIST" ]] && [[ -e "$HELPER" ]]; }; then
   print -u2 'The existing helper installation is incomplete. Resolve it before installing.'
   exit 1
 fi
-for path in "$HELPER" "$PLIST"; do
-  if [[ -e "$path" || -L "$path" ]]; then
-    [[ -f "$path" && ! -L "$path" && $(stat -f '%u' "$path") == 0 ]] || { print -u2 "Unsafe existing file: $path"; exit 1; }
-    mode=$(stat -f '%Lp' "$path")
-    (( (8#$mode & 8#22) == 0 )) || { print -u2 "Existing file is writable by other users: $path"; exit 1; }
+for target_path in "$HELPER" "$PLIST"; do
+  if [[ -e "$target_path" || -L "$target_path" ]]; then
+    [[ -f "$target_path" && ! -L "$target_path" && $(/usr/bin/stat -f '%u' "$target_path") == 0 ]] || { print -u2 "Unsafe existing file: $target_path"; exit 1; }
+    mode=$(/usr/bin/stat -f '%Lp' "$target_path")
+    (( (8#$mode & 8#22) == 0 )) || { print -u2 "Existing file is writable by other users: $target_path"; exit 1; }
   fi
 done
 if [[ -e "$PLIST" ]]; then

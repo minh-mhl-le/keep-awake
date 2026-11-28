@@ -11,11 +11,11 @@ APP='/Applications/Keep Awake.app'
 if [[ -e "$APP" || -L "$APP" ]]; then
   [[ -d "$APP" && ! -L "$APP" && $(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Contents/Info.plist" 2>/dev/null) == 'com.minh.keepawake' ]] || { print -u2 'Another app occupies the installation path.'; exit 1; }
 fi
-for path in "$HELPER" "$PLIST"; do
-  if [[ -e "$path" || -L "$path" ]]; then
-    [[ -f "$path" && ! -L "$path" && $(stat -f '%u' "$path") == 0 ]] || { print -u2 "Unsafe existing file: $path"; exit 1; }
-    mode=$(stat -f '%Lp' "$path")
-    (( (8#$mode & 8#22) == 0 )) || { print -u2 "Existing file is writable by other users: $path"; exit 1; }
+for target_path in "$HELPER" "$PLIST"; do
+  if [[ -e "$target_path" || -L "$target_path" ]]; then
+    [[ -f "$target_path" && ! -L "$target_path" && $(/usr/bin/stat -f '%u' "$target_path") == 0 ]] || { print -u2 "Unsafe existing file: $target_path"; exit 1; }
+    mode=$(/usr/bin/stat -f '%Lp' "$target_path")
+    (( (8#$mode & 8#22) == 0 )) || { print -u2 "Existing file is writable by other users: $target_path"; exit 1; }
   fi
 done
 if [[ -e "$PLIST" ]]; then
