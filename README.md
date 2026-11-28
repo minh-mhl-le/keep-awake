@@ -11,7 +11,7 @@ The menu-bar cup fills when either switch is on. Click it to open the controls. 
 
 ## Install
 
-You need an Apple Silicon Mac, macOS 13 or later, an administrator account, and Xcode Command Line Tools. Install the tools with `xcode-select --install` if needed.
+The app targets Apple Silicon Macs running macOS 13 or later. You need an administrator account and Xcode Command Line Tools. Install the tools with `xcode-select --install` if needed.
 
 Clone the repository, build the app, and install it:
 
@@ -23,7 +23,7 @@ zsh scripts/install-app.sh
 
 Enter your Mac password when prompted. The installer builds and ad-hoc signs the app locally, installs it in `/Applications`, installs the helper, and opens the app. Look for the cup in the menu bar. There is no Dock icon. To open it again later, launch **Keep Awake** from Applications.
 
-The installer uses the existing sleep setting. If you already disabled sleep in Terminal, the lid switch will show as on. The app and helper were installed and the switches were exercised on the author's Mac. Reboot persistence has not yet been tested.
+The installer uses the existing sleep setting. If you already disabled sleep in Terminal, the lid switch will show as on. The app and helper were installed on the author's Mac running macOS 27, and the underlying sleep controls were tested. Reboot persistence has not yet been tested.
 
 ## How the lid switch works
 
